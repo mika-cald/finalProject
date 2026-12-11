@@ -43,8 +43,8 @@ seven_segment_inf seven_segment_inf_inst (.clk(clk), .rst(btnC), .count(count) ,
 // Control signals
 wire mode   = sw[0];        // 0 = stopwatch, 1= timer
 wire run    = sw[1];        // 0 = pause (circuit holds it state), 1 = run (counter increments/decrements)
-wire load   = sw[2];        // 1 = load value from load_value into timer counter, 0 = do nothing
-wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in timer)
+wire load   = sw[2];        // High reloads the timer on each rising edge.
+wire [5:0] load_value = sw[15:10];      // Starting count for the timer.
 
 //Stopwatch Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
@@ -58,10 +58,12 @@ stopwatch stopwatch60 (
 );
 
 assign led[8:3] = stopwatch_count;
+// Send the selected counter to the seven-segment display.
 wire [5:0] count = mode ? timer_count : stopwatch_count;
 
-//Timer Module Instance
-//Use "clk_1Hz" as clock signal to stopwatch and timer modules
+// The timer shares the stopwatch clock and reset. Mode and run gate only
+// the countdown, so the load switch still works when the timer is paused
+// or stopwatch mode is selected.
 wire [5:0] timer_count;
 
 timer timer0 (
@@ -73,6 +75,7 @@ timer timer0 (
     .state(timer_count)
 );
 
+// Show the timer count in binary on the upper six LEDs in either mode.
 assign led[15:10] = timer_count;
 
 endmodule
