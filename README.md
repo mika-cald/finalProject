@@ -13,4 +13,4 @@ I built the six-bit countdown timer and connected it to the top-level design. I 
 
 We followed the assignment’s shared reset design. The center button sends the same reset signal to both counters, so pressing it clears both to zero regardless of the selected mode. The counters use asynchronous reset, so they clear without waiting for a rising clock edge.
 
-In a future version, we could use the mode switch to route the button press only to the selected counter. Two mode-controlled gates would act as a one-to-two demultiplexer for the reset signal. That would let someone reset the timer without clearing the stopwatch, or reset the stopwatch without losing the timer’s remaining count.
+The handout lists user interface enhancements as a bonus category. One idea we considered was using the mode switch to route the reset button only to the selected counter. Two mode-controlled gates would act as a one-to-two demultiplexer for the reset signal. That would let someone reset the timer without clearing the stopwatch, or reset the stopwatch without losing the timer’s remaining count.
