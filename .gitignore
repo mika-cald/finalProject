@@ -1,0 +1,12 @@
+*.cache
+*.hw
+*.ip_user_files
+*.sim
+*.xpr
+*.DS_Store
+.idea/
+**/*.runs/
+**/*.srcs/
+*.pdf
+docs/
+.svlangserver/
