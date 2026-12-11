@@ -8,6 +8,7 @@ I built the six-bit countdown timer and connected it to the top-level design. I 
 
 ## Mika Calderon Summary:
 
+For this final project, my focus was on completing the stopwatch. As suggested in the handout, I used Lab 11's module-6 as a base for my stopwatch. My first few changes focused on changing the limit number to 59, instead of 5 which it was at before. This required changing the number of bits that were used and needing a second incrementer for the top and lower 3 bits. Since the final project files included a divided clock, I did not need the code in the original module that provided a divided clock as an output.
 
 ## Why did we design the reset this way?
 

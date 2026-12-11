@@ -14,6 +14,7 @@ module stopwatch(
     wire carry_high;
     wire at_limit;
     
+    // Incrementer for lower 3 bits
     incrementer lower3(
         .A(count[2:0]),
         .en(en),
@@ -21,6 +22,7 @@ module stopwatch(
         .carry(carry_low)
     );
     
+    // Incrementer for upper 3 bits, only when lower 3 overflows
     incrementer upper3(
         .A(count[5:3]),
         .en(carry_low),
@@ -28,7 +30,10 @@ module stopwatch(
         .carry(carry_high)
     );
     
+    // Check if stopwatch is at 59
     assign at_limit = (count == 6'd59);
+
+    // Reset to zero at 59, otherwise increment
     assign next_count = (en && at_limit) ? 6'd0 : incremented;
     
     genvar i;
@@ -47,7 +52,3 @@ module stopwatch(
     assign state = count;
     
 endmodule
-
-
-
-
